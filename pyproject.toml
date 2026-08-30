@@ -29,6 +29,25 @@ exclude-newer = "1 week"
 [tool.uv.sources]
 pyopenjtalk = { git = "https://github.com/VOICEVOX/pyopenjtalk", rev = "74703b034dd90a1f199f49bb70bf3b66b1728a86" }
 
+# NOTE: uv2nix は Git ソースのビルド時に build-system.requires を解決しないため、明示的に指定する
+[tool.uv.extra-build-dependencies]
+pyopenjtalk = [
+  "setuptools>=64",
+  "setuptools-scm>=8",
+  "cython>=0.29.16",
+  "cmake",
+  "numpy>=1.25.0",
+]
+pyworld = [
+  "setuptools",
+  "numpy>=2",
+  "cython",
+]
+
+# NOTE: Nix のサンドボックス内には Git リポジトリのメタデータが無いため、setuptools-scm のバージョンを明示する
+[tool.uv.extra-build-variables]
+pyopenjtalk = { SETUPTOOLS_SCM_PRETEND_VERSION = "0.1.dev251+g74703b034" }
+
 [dependency-groups]
 build = [
   "pyinstaller==6.21.0",
